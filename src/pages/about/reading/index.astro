@@ -13,7 +13,7 @@ const years = [...new Set(history.map(({ session }) => session.archiveDate!.slic
 ---
 <BaseLayout title={READING_TITLE} description="Books and other works I am currently reading and short notes on them.">
   <main class="reading-journal" data-reading-journal>
-    <h1>{READING_TITLE}</h1>
+    <h1 class="text-center">{READING_TITLE}</h1>
     <p class="reading-intro">Books and other works I am currently reading and short notes on them.</p>
     <div class="reading-tools">
       {works.length > 0 && <div class="reading-kinds" role="group" aria-label="Work type" hidden data-reading-kinds>
