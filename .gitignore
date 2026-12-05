@@ -23,8 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# local Impeccable data
-.impeccable/
-
 # Windows reserved device name, accidentally created by `2> nul` redirects in Git Bash
 nul
+
+# planning
+docs/planning
