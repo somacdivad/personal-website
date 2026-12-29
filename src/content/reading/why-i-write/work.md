@@ -1,0 +1,14 @@
+---
+title: Why I Write
+authors:
+  - George Orwell
+kind: book
+sourceUrl: https://openlibrary.org/books/OL3424523M/Why_I_Write
+description: The Penguin Great Ideas edition.
+# Cover image source: https://covers.openlibrary.org/b/id/11442618-L.jpg
+thumbnail: ./cover.jpg
+sessions:
+  - id: first-read
+    started: '2026-12-28'
+    totalPages: 120
+---
