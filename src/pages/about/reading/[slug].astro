@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../../components/ReadingProgress.astro';
 import { READING_BASE, getReadingWorks, readingDate, statusNames, type ReadingWork } from '../../../lib/reading';
+import { timelineStyle } from '../../../lib/hand-drawn-timeline';
 import '../../../styles/reading.css';
 
 export async function getStaticPaths() {
@@ -38,28 +39,39 @@ const rendered = new Map(await Promise.all(
       </div>
     </header>
     <section class="reading-history" aria-labelledby="reading-history-heading">
-      <h2 id="reading-history-heading">Reading history</h2>
+      <h2 id="reading-history-heading">Reading notes</h2>
       {work.sessions.map((session, index) => <section class="reading-session" id={session.anchor}>
       <header>
         {multipleReads && <h3>{readLabel(work.sessions.length - index)}</h3>}
         <p class="reading-meta">
-          {!session.archiveDate && statusNames[session.status]}
-          {session.data.started && <>{!session.archiveDate && ' · '}Started <time datetime={session.data.started}>{readingDate(session.data.started)}</time></>}
-          {session.archiveDate && <>{session.data.started && ' · '}{statusNames[session.status]}{' '}<time datetime={session.archiveDate}>{readingDate(session.archiveDate)}</time></>}
+          {statusNames[session.status]}
+          {session.archiveDate && <>{' '}<time datetime={session.archiveDate}>{readingDate(session.archiveDate)}</time></>}
         </p>
         <ReadingProgress progress={session.progress} title={title} />
       </header>
-      {session.updates.length === 0 && <p class="reading-meta">No updates yet.</p>}
-      {session.updates.map(update => {
+      {session.updates.length === 0 && !session.data.started ? <p class="reading-meta">No updates yet.</p> : <div class="reading-timeline">
+      {session.data.started && <section class="reading-update" style={timelineStyle(`${work.entry.id}:${session.anchor}`)}>
+        <header>
+          <UpdateHeading><a href={`#${session.anchor}`}><time datetime={session.data.started}>{readingDate(session.data.started)}</time></a></UpdateHeading>
+          <p class="reading-meta">Started reading</p>
+        </header>
+      </section>}
+      {[...session.updates].reverse().map(update => {
         const Content = rendered.get(update.entry.id);
-        return <section class="reading-update" id={update.anchor}>
+        const { pages, percent, location, status } = update.entry.data;
+        const progress = pages !== undefined
+          ? pages === 0 ? 'Not yet started' : `Read through page ${pages}`
+          : percent !== undefined ? `Reached ${percent}%` : undefined;
+        const metadata = [progress, location, status && statusNames[status]].filter(Boolean).join(' · ');
+        return <section class="reading-update" id={update.anchor} style={timelineStyle(`${work.entry.id}:${update.anchor}`)}>
           <header>
-            <UpdateHeading><a href={`#${update.anchor}`}><time datetime={update.entry.data.date}>{readingDate(update.entry.data.date)}</time></a>{update.entry.data.location && ` · ${update.entry.data.location}`}{update.entry.data.status && ` · ${statusNames[update.entry.data.status]}`}</UpdateHeading>
-            {update.progress && <p class="reading-meta">{update.progress.label}{!update.progress.label.includes('%') && ` · ${update.progress.percent}%`}</p>}
+            <UpdateHeading><a href={`#${update.anchor}`}><time datetime={update.entry.data.date}>{readingDate(update.entry.data.date)}</time></a></UpdateHeading>
+            {metadata && <p class="reading-meta">{metadata}</p>}
           </header>
           {Content && <div class="reading-update-body"><Content /></div>}
         </section>;
       })}
+      </div>}
       </section>)}
     </section>
   </main>
