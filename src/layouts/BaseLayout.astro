@@ -31,15 +31,15 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 </html>
 
 <script>
-	const dividerStrokes = ['01', '02', '03', '05', '18'];
+	import { horizontalRuleMask } from '../lib/hand-drawn-timeline';
 
-	function applyDividerCycle() {
+	function applyDividerStrokes() {
+		const pageKey = window.location.pathname;
 		document.querySelectorAll<HTMLHRElement>('hr').forEach((rule, index) => {
-			const stroke = dividerStrokes[index % dividerStrokes.length];
-			rule.style.setProperty('--divider-image', `url('/icons/dividers/${stroke}.svg')`);
+			rule.style.setProperty('--divider-mask', horizontalRuleMask(`${pageKey}:${index}`));
 		});
 	}
 
-	applyDividerCycle();
-	document.addEventListener('astro:page-load', applyDividerCycle);
+	applyDividerStrokes();
+	document.addEventListener('astro:page-load', applyDividerStrokes);
 </script>

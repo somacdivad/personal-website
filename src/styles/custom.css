@@ -143,17 +143,17 @@ b {
 	font-weight: 700;
 }
 
-/* Native thematic breaks cycle through five quiet ink strokes in BaseLayout. */
+/* Native thematic breaks use subtly varied, timeline-inspired ink strokes. */
 hr {
-    --divider-image: url('/icons/dividers/01.svg');
+    --divider-mask: url('/icons/dividers/hand-drawn.svg');
     width: min(13rem, 65%);
     height: 2.6rem;
     margin: 2.5rem auto;
     padding: 0;
     border: 0;
-    background-color: var(--text-heading);
-    -webkit-mask: var(--divider-image) center / contain no-repeat;
-    mask: var(--divider-image) center / contain no-repeat;
+    background-color: color-mix(in oklab, var(--text-body) 45%, var(--color-base-100));
+    -webkit-mask: var(--divider-mask) center / contain no-repeat;
+    mask: var(--divider-mask) center / contain no-repeat;
 }
 
 @media (forced-colors: active) {
