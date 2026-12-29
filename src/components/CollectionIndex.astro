@@ -142,7 +142,7 @@ const tags = [...new Set(items.flatMap(post => post.data.tags))].sort();
   .sort-control { display: flex; align-items: center; gap: .5rem; }
   select { font: inherit; color: var(--text-body); background: var(--color-base-100); border: 0; padding: .4rem .2rem; }
   .reading-list { list-style: none; padding: 0; margin: 0; }
-  .reading-list li { margin: 0 0 1.5rem; padding: 0 0 1.5rem; border-bottom: 1px solid color-mix(in oklab, var(--text-body) 18%, transparent); }
+  .reading-list li { margin: 0 0 3rem; }
   .post-link { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.5rem; color: inherit; text-decoration: none; }
   .post-link.without-image { grid-template-columns: 1fr; }
   .post-link img { width: 110px; height: 110px; object-fit: cover; border-radius: 4px; }

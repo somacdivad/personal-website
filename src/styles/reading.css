@@ -14,7 +14,7 @@
 .reading-entry h3 a, .reading-recent h3 a { text-decoration: none; color: var(--text-heading); }
 .reading-entry h3 a:hover, .reading-recent h3 a:hover { color: var(--text-link-hover); text-decoration: underline; }
 .reading-list, .reading-recent { list-style: none; padding: 0; margin: 0; }
-.reading-entry { display: flex; align-items: start; gap: 1.2rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid color-mix(in oklab, var(--text-body) 18%, transparent); }
+.reading-entry { display: flex; align-items: start; gap: 1.2rem; margin-bottom: 3rem; }
 .reading-entry-copy { min-width: 0; flex: 1; }
 .reading-entry-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
 .reading-entry-heading > span { flex-shrink: 0; }
@@ -31,7 +31,7 @@
 .reading-note-preview { margin-top: .9rem; font-size: .95rem; }
 .reading-note-preview > p { margin-bottom: .3rem; }
 .reading-small-link { font-size: .8rem; }
-.reading-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: 1.3rem 0; padding-bottom: 1rem; border-bottom: 1px solid color-mix(in oklab, var(--text-body) 18%, transparent); font-size: .85rem; }
+.reading-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: 1.3rem 0 0; font-size: .85rem; }
 .reading-rss { margin-inline-start: auto; }
 .reading-kinds { display: flex; flex-wrap: wrap; gap: 1rem; }
 .reading-kinds button, .reading-reset { font: inherit; color: var(--text-link); background: none; border: 0; padding: .4rem 0; cursor: pointer; }
@@ -50,9 +50,7 @@
 .reading-history { margin-top: 2.8rem; }
 .reading-session { margin-top: 2rem; }
 .reading-history > .reading-session:first-of-type { margin-top: 0; }
-.reading-session > header { padding-bottom: 1rem; border-bottom: 1px solid color-mix(in oklab, var(--text-body) 18%, transparent); }
 .reading-session > header > h3 { font-size: 1.25rem; margin: 0 0 .6rem; }
-.reading-timeline { margin-top: 2rem; }
 .reading-update { position: relative; padding: 0 0 2.5rem 2.25rem; scroll-margin-top: 1.5rem; }
 .reading-update:last-child { padding-bottom: 0; }
 .reading-update::before, .reading-update::after { content: ''; position: absolute; background: color-mix(in oklab, var(--text-body) 45%, var(--color-base-100)); pointer-events: none; }

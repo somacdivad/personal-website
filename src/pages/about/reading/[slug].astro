@@ -49,6 +49,7 @@ const rendered = new Map(await Promise.all(
         </p>
         <ReadingProgress progress={session.progress} title={title} />
       </header>
+      <hr />
       {session.updates.length === 0 && !session.data.started ? <p class="reading-meta">No updates yet.</p> : <div class="reading-timeline">
       {session.data.started && <section class="reading-update" style={timelineStyle(`${work.entry.id}:${session.anchor}`)}>
         <header>
