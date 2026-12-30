@@ -12,6 +12,7 @@ const latestNote = session.updates.find(update => update.hasNote);
   <div class="reading-entry-copy">
     <div class="reading-entry-heading"><h3><a href={session.href}>{title}</a></h3><span class="reading-meta">{statusNames[session.status]}</span></div>
     <p class="reading-meta">{titleCase(kind)}{authors.length > 0 && ` by ${authors.join(', ')}`}</p>
+    <p>{tags.length > 0 && <p class="reading-meta">{tags.join(', ')}</p>}</p>
     <p class="reading-meta">
       {session.data.started && <>Started{' '}<time datetime={session.data.started}>{readingDate(session.data.started)}</time></>}
       {session.archiveDate && <>{session.data.started && ' · '}{statusNames[session.status]}{' '}<time datetime={session.archiveDate}>{readingDate(session.archiveDate)}</time></>}
@@ -21,6 +22,5 @@ const latestNote = session.updates.find(update => update.hasNote);
       {latestNote && <div class="reading-note-preview"><p set:html={latestNote.previewHtml}></p><p class="reading-meta"><time datetime={latestNote.entry.data.date}>{readingDate(latestNote.entry.data.date)}</time>{latestNote.entry.data.location && ` · ${latestNote.entry.data.location}`}</p></div>}
       {session.updates.length > 0 && <a class="reading-small-link" href={session.href}>View reading notes</a>}
     </>}
-    {tags.length > 0 && <p class="reading-meta">{tags.join(' · ')}</p>}
   </div>
 </li>
