@@ -7,6 +7,9 @@ import remarkGfm from 'remark-gfm';
 export const READING_BASE = '/about/reading/';
 export const READING_TITLE = "What I'm reading";
 export const statusNames = { reading: 'Reading', paused: 'Paused', stopped: 'Stopped', finished: 'Finished' };
+export function titleCase(value: string) {
+	return value.replace(/\b\w/g, character => character.toUpperCase());
+}
 export type ReadingStatus = keyof typeof statusNames;
 export type Progress = { percent: number; label: string };
 type WorkEntry = CollectionEntry<'readingWorks'>;

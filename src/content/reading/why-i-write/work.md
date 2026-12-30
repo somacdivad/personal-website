@@ -7,6 +7,9 @@ sourceUrl: https://openlibrary.org/books/OL3424523M/Why_I_Write
 description: The Penguin Great Ideas edition.
 # Cover image source: https://covers.openlibrary.org/b/id/11442618-L.jpg
 thumbnail: ./cover.jpg
+tags:
+  - essays
+  - politics
 sessions:
   - id: first-read
     started: '2026-12-28'
