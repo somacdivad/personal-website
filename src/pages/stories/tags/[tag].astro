@@ -2,16 +2,19 @@
 import { getStories } from '../../../lib/stories';
 import CollectionIndex from '../../../components/CollectionIndex.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getTopics } from '../../../lib/tags';
 
 export async function getStaticPaths() {
   const stories = await getStories();
-  const tags = [...new Set(stories.flatMap(story => story.data.tags))];
-  return tags.map(tag => ({ params: { tag }, props: { stories, tag } }));
+  return getTopics(stories.map(story => story.data)).map(topic => ({
+    params: { tag: topic.slug },
+    props: { stories, topic },
+  }));
 }
 
-const { stories, tag } = Astro.props;
+const { stories, topic } = Astro.props;
 ---
 
-<BaseLayout title={`Stories tagged with ${tag}`} description={`Stories by David Amos tagged with ${tag}.`}>
-  <CollectionIndex entries={stories} title="Stories" basePath="/stories" itemLabel="story" itemPlural="stories" initialTopic={tag} />
+<BaseLayout title={`Stories tagged with ${topic.label}`} description={`Stories by David Amos tagged with ${topic.label}.`}>
+  <CollectionIndex entries={stories} title="Stories" basePath="/stories" itemLabel="story" itemPlural="stories" initialTopic={topic.slug} />
 </BaseLayout>

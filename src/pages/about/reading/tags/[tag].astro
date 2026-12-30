@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReadingEntry from '../../../../components/ReadingEntry.astro';
+import BrowseControls from '../../../../components/BrowseControls.astro';
+import TopicSwitcher from '../../../../components/TopicSwitcher.astro';
+import { getReadingWorks, READING_BASE } from '../../../../lib/reading';
+import { getTopics, tagSlug } from '../../../../lib/tags';
+import { compareReadingTopics, readingTopicDates, readingTopicVisible } from '../../../../lib/reading-topic-sort';
+import '../../../../styles/reading.css';
+
+export async function getStaticPaths() {
+  const works = await getReadingWorks();
+  const topics = getTopics(works.map(work => ({ tags: work.entry.data.tags })));
+  return topics.map(topic => ({ params: { tag: topic.slug }, props: { works, topics, topic } }));
+}
+
+const { works, topics, topic } = Astro.props;
+const matches = works
+  .filter(work => work.entry.data.tags.some(tag => tagSlug(tag) === topic.slug))
+  .map(work => ({
+    work,
+    session: work.sessions[0],
+    title: work.entry.data.title,
+    ...readingTopicDates(work.sessions),
+  }))
+  .sort((a, b) => compareReadingTopics(a, b, 'updated'));
+const visibleCount = matches.filter(match => readingTopicVisible(match, 'updated')).length;
+---
+<BaseLayout title={`Works tagged “${topic.label}”`} description={`Reading works tagged ${topic.label}.`}>
+  <main class="reading-journal" data-reading-topics>
+    <h1>Works tagged “{topic.label}”</h1>
+    <TopicSwitcher topics={topics} basePath={READING_BASE} current={topic.slug} />
+    <BrowseControls rssHref={`${READING_BASE}rss.xml`} sortLabel="Sort reading works">
+      <Fragment slot="count">{visibleCount} {visibleCount === 1 ? 'work' : 'works'}</Fragment>
+      <option value="updated">Recently updated</option>
+      <option value="finished">Recently finished</option>
+      <option value="title">Title A–Z</option>
+    </BrowseControls>
+    <ul class="reading-list">
+      {matches.map(({ work, session, updated }) => <ReadingEntry work={work} session={session} current={session.status === 'reading'} initiallyHidden={!updated} />)}
+    </ul>
+    <p data-empty hidden={visibleCount > 0}>No works have an activity date yet.</p>
+  </main>
+</BaseLayout>
+
+<script>
+  import { compareReadingTopics, readingTopicVisible, type ReadingTopicSort, type ReadingTopicSortData } from '../../../../lib/reading-topic-sort';
+
+  document.querySelectorAll<HTMLElement>('[data-reading-topics]').forEach(root => {
+    const list = root.querySelector<HTMLUListElement>('.reading-list');
+    const select = root.querySelector<HTMLSelectElement>('select');
+    const control = root.querySelector<HTMLElement>('[data-sort-control]');
+    const count = root.querySelector<HTMLElement>('[data-result-count]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    if (!list || !select || !control || !count || !empty) return;
+    const entries = [...list.querySelectorAll<HTMLLIElement>('[data-reading-entry]')];
+    control.hidden = false;
+    function update() {
+      const sort = new URL(location.href).searchParams.get('sort');
+      select!.value = sort === 'finished' || sort === 'title' ? sort : 'updated';
+      const mode: ReadingTopicSort = sort === 'finished' || sort === 'title' ? sort : 'updated';
+      function data(entry: HTMLLIElement): ReadingTopicSortData {
+        return { title: entry.dataset.title!, updated: entry.dataset.updated ?? '', finished: entry.dataset.finished ?? '' };
+      }
+      entries.sort((a, b) => {
+        return compareReadingTopics(data(a), data(b), mode);
+      });
+      let visible = 0;
+      entries.forEach(entry => {
+        entry.hidden = !readingTopicVisible(data(entry), mode);
+        if (!entry.hidden) visible++;
+        list!.append(entry);
+      });
+      count!.textContent = `${visible} ${visible === 1 ? 'work' : 'works'}`;
+      empty!.hidden = visible > 0;
+      empty!.textContent = mode === 'finished' ? 'No works have been finished yet.' : 'No works have an activity date yet.';
+      document.dispatchEvent(new Event('topic-sort-change'));
+    }
+    select.addEventListener('change', () => {
+      const url = new URL(location.href);
+      if (select.value === 'updated') url.searchParams.delete('sort');
+      else url.searchParams.set('sort', select.value);
+      history.pushState(null, '', url);
+      update();
+    });
+    window.addEventListener('popstate', update);
+    update();
+  });
+</script>
+
+<style>
+  .reading-journal > h1 { margin: 0 0 1em; text-align: center; }
+</style>

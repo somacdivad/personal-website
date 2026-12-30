@@ -32,7 +32,7 @@ const items = [
     <a class="btn btn-square btn-ghost pt-0 mt-0">
       <label class="swap swap-rotate">
         <!-- this hidden checkbox controls the state -->
-        <input type="checkbox" class="theme-controller" value="dracula" />
+        <input type="checkbox" class="theme-controller" value="dracula" aria-label="Use dark theme" />
 
         <!-- sun icon -->
         <Icon name="ui/sun" class="swap-off h-7 w-7" />
@@ -87,16 +87,12 @@ const items = [
 
 <script is:inline>
   const themeToggle = document.querySelector('input.theme-controller[type="checkbox"]');
-  const storageKey = 'themeToggleChecked';
-
   if (themeToggle instanceof HTMLInputElement) {
-    const savedChecked = localStorage.getItem(storageKey);
-    if (savedChecked !== null) {
-      themeToggle.checked = savedChecked === 'true';
-    }
-
+    themeToggle.checked = document.documentElement.dataset.theme === 'dracula';
     themeToggle.addEventListener('change', () => {
-      localStorage.setItem(storageKey, String(themeToggle.checked));
+      const theme = themeToggle.checked ? 'dark' : 'light';
+      document.documentElement.dataset.theme = themeToggle.checked ? 'dracula' : 'bumblebee';
+      document.cookie = `siteTheme=${theme}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
     });
   }
 </script>

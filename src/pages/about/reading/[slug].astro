@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../../components/ReadingProgress.astro';
+import TagList from '../../../components/TagList.astro';
 import { READING_BASE, getReadingWorks, readingDate, statusNames, titleCase, type ReadingWork } from '../../../lib/reading';
 import { timelineStyle } from '../../../lib/hand-drawn-timeline';
 import '../../../styles/reading.css';
@@ -34,7 +35,7 @@ const rendered = new Map(await Promise.all(
       <div class="reading-work-copy">
         <h1>{title}</h1><p class="reading-meta">{titleCase(kind)}{authors.length > 0 && ` by ${authors.join(', ')}`}</p>
         {sourceUrl && <p><a class="reading-small-link" href={sourceUrl}>{kind === 'book' ? 'About this book' : 'Read the original'}</a></p>}
-        {tags.length > 0 && <p class="reading-meta">{tags.join(', ')}</p>}
+        <TagList tags={tags} basePath={READING_BASE} />
       </div>
     </header>
     <section class="reading-history" aria-labelledby="reading-history-heading">

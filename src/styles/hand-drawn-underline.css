@@ -1,5 +1,5 @@
 .hand-drawn-underline { position: relative; text-decoration: none; }
-.hand-drawn-underline:is([aria-current="true"], [aria-pressed="true"])::after {
+.hand-drawn-underline:is([aria-current="true"], [aria-current="page"], [aria-pressed="true"])::after {
   content: '';
   position: absolute;
   bottom: .1rem;
@@ -12,7 +12,7 @@
   pointer-events: none;
 }
 @media (forced-colors: active) {
-  .hand-drawn-underline:is([aria-current="true"], [aria-pressed="true"])::after {
+  .hand-drawn-underline:is([aria-current="true"], [aria-current="page"], [aria-pressed="true"])::after {
     height: 0;
     background: none;
     mask: none;

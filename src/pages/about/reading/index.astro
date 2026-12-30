@@ -2,13 +2,13 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ReadingEntry from '../../../components/ReadingEntry.astro';
 import RssLink from '../../../components/RssLink.astro';
-import { READING_BASE, READING_TITLE, getReadingWorks, getReadingLists, readingDate } from '../../../lib/reading';
+import { READING_BASE, READING_TITLE, getReadingWorks, getReadingLists } from '../../../lib/reading';
 import '../../../styles/reading.css';
 import { underlineStyle } from '../../../lib/hand-drawn-underline';
 import '../../../styles/hand-drawn-underline.css';
 
 const works = await getReadingWorks();
-const { current, history, notes } = getReadingLists(works);
+const { current, history } = getReadingLists(works);
 const years = [...new Set(history.map(({ session }) => session.archiveDate!.slice(0, 4)))];
 ---
 <BaseLayout title={READING_TITLE} description="Books and other works I am currently reading and short notes on them.">
@@ -41,15 +41,13 @@ const years = [...new Set(history.map(({ session }) => session.archiveDate!.slic
         element.hidden = !!kind && element.dataset.kind !== kind;
       }
       kinds.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kindFilter === kind)));
-      const recent = [...root!.querySelectorAll<HTMLElement>('[data-reading-group="notes"] > li')].filter(item => !item.hidden);
-      recent.slice(6).forEach(item => item.hidden = true);
       let firstYear = true;
       root!.querySelectorAll<HTMLDetailsElement>('.reading-year').forEach(year => {
         year.hidden = ![...year.querySelectorAll<HTMLElement>('[data-reading-entry]')].some(item => !item.hidden);
         year.open = !year.hidden && firstYear;
         if (!year.hidden) firstYear = false;
       });
-      for (const name of ['current', 'notes', 'history']) {
+      for (const name of ['current', 'history']) {
         const hasEntries = [...root!.querySelectorAll<HTMLElement>(`[data-reading-group="${name}"] [data-reading-entry]`)].some(item => !item.hidden);
         root!.querySelector<HTMLElement>(`[data-empty-group="${name}"]`)!.hidden = hasEntries;
       }

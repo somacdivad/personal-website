@@ -1,0 +1,10 @@
+---
+import TagLink from './TagLink.astro';
+import { tagIdentity } from '../lib/tags';
+interface Props { tags: string[]; basePath: string; centered?: boolean }
+const { tags, basePath, centered = false } = Astro.props;
+const uniqueTags = [...new Map(tags.map(tag => [tagIdentity(tag), tag])).values()];
+---
+{uniqueTags.length > 0 && <div class:list={['tag-list', { 'tag-list-centered': centered }]}>
+  {uniqueTags.map(tag => <TagLink tag={tag} basePath={basePath} />)}
+</div>}

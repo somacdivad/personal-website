@@ -1,0 +1,35 @@
+---
+import RssLink from './RssLink.astro';
+
+interface Props {
+  rssHref: string;
+  sortLabel: string;
+}
+
+const { rssHref, sortLabel } = Astro.props;
+---
+<div class="browse-controls">
+  <p class="result-count" role="status" data-result-count><slot name="count" /></p>
+  <div class="browse-actions">
+    <label class="sort-control" data-sort-control hidden>Order:
+      <select aria-label={sortLabel}>
+        <slot />
+      </select>
+    </label>
+    <RssLink href={rssHref} />
+  </div>
+</div>
+
+<style>
+  .browse-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0 1.8rem; font-size: .85rem; }
+  .browse-controls .result-count { color: var(--text-muted); margin: 0; }
+  .browse-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+  .sort-control { display: flex; align-items: center; gap: .5rem; }
+  .sort-control[hidden] { display: none; }
+  select { font: inherit; color: var(--text-body); background: var(--color-base-100); border: 0; padding: .4rem .2rem; }
+  select:focus-visible, .browse-actions :global(a:focus-visible) { outline: 2px solid var(--text-link); outline-offset: 5px; }
+  @media (max-width: 650px) {
+    .browse-controls { flex-wrap: wrap; gap: .5rem; align-items: start; }
+    .browse-actions { width: 100%; justify-content: space-between; }
+  }
+</style>

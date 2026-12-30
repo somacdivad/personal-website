@@ -1,53 +1,23 @@
 ---
 import { getBlogPosts } from '../../../lib/blog';
-import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import FormattedDate from '../../../components/FormattedDate.astro';
+import CollectionIndex from '../../../components/CollectionIndex.astro';
+import { getTopics } from '../../../lib/tags';
 
 export async function getStaticPaths() {
-  const allPosts = (await getBlogPosts()).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
-
-  const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags ?? []))];
-
-  return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post) => (post.data.tags ?? []).includes(tag));
-    return {
-      params: { tag },
-      props: { posts: filteredPosts },
-    };
-  });
+  const posts = await getBlogPosts();
+  return getTopics(posts.map(post => post.data)).map(topic => ({
+    params: { tag: topic.slug },
+    props: { posts, topic },
+  }));
 }
 
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+const { posts, topic } = Astro.props;
 ---
 
 <BaseLayout
-    title={tag}
-    description={`All David's blog posts tagged with ${tag}`}
+    title={`Blog: ${topic.label}`}
+    description={`All David's blog posts tagged with ${topic.label}`}
 >
-    <main>
-        <h1>Posts tagged with "{tag}"</h1>
-        <section class="blog-posts">
-            <ul>
-                {
-                    posts.map((post) => (
-                        <li>
-                            <a href={`/blog/${post.id}/`}>
-                                {post.data.heroImage && (
-                                    <Image width={720} height={360} src={post.data.heroImage} alt="" />
-                                )}
-                                <h4 class="title">{post.data.title}</h4>
-                                <p class="date">
-                                    <FormattedDate date={post.data.pubDate} />
-                                </p>
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
-        </section>
-    </main>
+    <CollectionIndex entries={posts} title="Blog" basePath="/blog" itemLabel="post" itemPlural="posts" initialTopic={topic.slug} />
 </BaseLayout>

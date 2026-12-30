@@ -11,8 +11,24 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="bumblebee">
+<html lang="en">
 	<head>
+		<script is:inline>
+			(() => {
+				localStorage.removeItem('themeToggleChecked');
+				const system = window.matchMedia('(prefers-color-scheme: dark)');
+				const choice = document.cookie.split('; ').find(part => part.startsWith('siteTheme='))?.split('=')[1];
+				const apply = dark => {
+					document.documentElement.dataset.theme = dark ? 'dracula' : 'bumblebee';
+					const toggle = document.querySelector('input.theme-controller[type="checkbox"]');
+					if (toggle) toggle.checked = dark;
+				};
+				apply(choice === 'dark' || (choice !== 'light' && system.matches));
+				system.addEventListener('change', event => {
+					if (!document.cookie.split('; ').some(part => part.startsWith('siteTheme='))) apply(event.matches);
+				});
+			})();
+		</script>
 		<BaseHead
 			title={pageTitle}
 			description={description ?? SITE_DESCRIPTION}

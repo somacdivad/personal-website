@@ -6,6 +6,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import KoFiButton from '../components/KoFiButton.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
+import TagList from '../components/TagList.astro';
 
 
 type Props = Pick<CollectionEntry<'blog'>['data'], 'title' | 'description' | 'pubDate' | 'updatedDate' | 'heroImage'> & {
@@ -55,10 +56,8 @@ const { title, description, pubDate, updatedDate, heroImage, tags = [], tagBaseP
 				</div>
 				<h1>{title}</h1>
 				{tags.length > 0 && (
-					<div class="flex flex-row justify-center gap-2 mb-7">
-						{tags.map((tag: string) => (
-							<a href={`${tagBasePath}/${encodeURIComponent(tag)}/`} class="badge badge-soft badge-accent">{tag}</a>
-						))}
+					<div class="mb-7">
+						<TagList tags={tags} basePath={tagBasePath.replace(/\/tags\/?$/, '')} centered />
 					</div>
 				)}
 				<hr />

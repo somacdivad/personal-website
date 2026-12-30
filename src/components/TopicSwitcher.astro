@@ -1,0 +1,70 @@
+---
+import TagLink from './TagLink.astro';
+import type { Topic } from '../lib/tags';
+interface Props { topics: Topic[]; basePath: string; current?: string }
+const { topics, basePath, current = '' } = Astro.props;
+const featured = [...topics].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'en')).slice(0, 6);
+const selected = topics.find(topic => topic.slug === current);
+if (selected && !featured.some(topic => topic.slug === selected.slug)) featured.push(selected);
+---
+<nav class="topic-switcher" aria-label="Browse topics" data-topic-switcher>
+  <div class="topic-links">
+    <TagLink tag="all topics" label="All topics" basePath={basePath} href={`${basePath.replace(/\/$/, '')}/`} current={!current} />
+    {featured.map(topic => <TagLink tag={topic.identity} label={topic.label} basePath={basePath} current={topic.slug === current} />)}
+  </div>
+  {topics.length > 6 && <details>
+    <summary>Browse all topics</summary>
+    <label class="topic-search" hidden>Find a topic <input type="search" placeholder="Type to filter topics" /></label>
+    <div class="topic-links topic-all" data-topic-list>
+      {topics.map(topic => <TagLink tag={topic.identity} label={topic.label} basePath={basePath} current={topic.slug === current} />)}
+    </div>
+    <p class="topic-empty" hidden role="status">No matching tags</p>
+  </details>}
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-topic-switcher]').forEach(root => {
+    const search = root.querySelector<HTMLInputElement>('input[type="search"]');
+    const label = root.querySelector<HTMLElement>('.topic-search');
+    const empty = root.querySelector<HTMLElement>('.topic-empty');
+    if (search && label && empty) {
+      const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-topic-list] a')];
+      label.hidden = false;
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLocaleLowerCase('en');
+        let visible = 0;
+        links.forEach(link => {
+          link.hidden = !link.textContent?.toLocaleLowerCase('en').includes(query);
+          if (!link.hidden) visible++;
+        });
+        empty.hidden = visible > 0;
+      });
+    }
+  });
+
+  function syncSortLinks() {
+    const sort = new URL(location.href).searchParams.get('sort');
+    document.querySelectorAll<HTMLAnchorElement>('[data-tag-navigation]').forEach(link => {
+      const url = new URL(link.href);
+      if (sort) url.searchParams.set('sort', sort);
+      else url.searchParams.delete('sort');
+      link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
+    });
+  }
+  syncSortLinks();
+  window.addEventListener('popstate', syncSortLinks);
+  document.addEventListener('topic-sort-change', syncSortLinks);
+</script>
+
+<style>
+  .topic-switcher { margin: 1rem 0; text-align: center; }
+  .topic-links { justify-content: center; }
+  .topic-switcher summary { cursor: pointer; color: var(--text-link); text-decoration: underline; text-underline-offset: .15em; margin-top: .8rem; }
+  .topic-switcher summary:focus-visible, .topic-switcher input:focus-visible { outline: 2px solid var(--text-link); outline-offset: 3px; }
+  .topic-search { margin: .7rem 0; font-size: .85rem; }
+  .topic-search:not([hidden]) { display: block; }
+  .topic-search input { display: block; width: min(100%, 22rem); margin: .3rem auto 0; padding: .4rem; color: var(--text-body); background: var(--color-base-100); border: 1px solid var(--text-muted); }
+  .topic-all { max-height: 12rem; overflow: auto; padding: .25rem; }
+  .topic-empty { font-size: .85rem; color: var(--text-muted); }
+  [hidden] { display: none !important; }
+</style>

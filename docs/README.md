@@ -16,6 +16,7 @@ Short guides for writing and maintaining [davidamoswrites.com](https://davidamos
 ## Reading
 
 - [Add a reading work](add-a-reading-work.md)
+- [Manage reading tags](manage-reading-tags.md)
 - [Record reading progress](record-reading-progress.md)
 - [Add a reading note](add-a-reading-note.md)
 - [Change reading status](change-reading-status.md)

@@ -1,0 +1,23 @@
+---
+import { tagHref, tagLabel } from '../lib/tags';
+import { underlineStyle } from '../lib/hand-drawn-underline';
+import '../styles/hand-drawn-underline.css';
+import '../styles/tags.css';
+
+interface Props {
+  tag: string;
+  basePath: string;
+  current?: boolean;
+  label?: string;
+  href?: string;
+}
+
+const { tag, basePath, current = false, label = tagLabel(tag), href = tagHref(basePath, tag) } = Astro.props;
+---
+<a
+  class:list={['tag-swash', { 'hand-drawn-underline': current }]}
+  style={current ? underlineStyle(href) : undefined}
+  href={href}
+  aria-current={current ? 'page' : undefined}
+  data-tag-navigation
+><span>{label}</span></a>
