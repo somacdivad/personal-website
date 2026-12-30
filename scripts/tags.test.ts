@@ -22,7 +22,7 @@ test('slugs retain meaningful symbols and reject unsupported names', () => {
   assert.equal(tagSlug('C++'), 'c-plus-plus');
   assert.equal(tagSlug('C# & café'), 'c-sharp-and-cafe');
   assert.equal(tagSlug("writer's-room"), 'writers-room');
-  assert.equal(tagHref('/about/reading/', 'C++'), '/about/reading/tags/c-plus-plus/');
+  assert.equal(tagHref('/reading/', 'C++'), '/reading/tags/c-plus-plus/');
   assert.throws(() => tagSlug('日本語'), /cannot be reliably converted/);
   assert.throws(() => tagSlug('!!!'), /empty topic URL/);
 });

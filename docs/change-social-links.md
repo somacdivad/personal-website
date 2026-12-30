@@ -11,6 +11,6 @@
    },
    ```
 
-3. Use an icon already in [src/icons/logos/](../src/icons/logos/), or add an SVG there. For `service.svg`, use `icon: 'logos/service'`. Keep the `Medium` entry unless you also update the homepage's lookup for that name.
+3. Use an icon already in [src/icons/logos/](../src/icons/logos/), or add an SVG there. For `service.svg`, use `icon: 'logos/service'`. Keep the `Medium` entry unless you also update the lookup for that name on the My work page ([src/pages/about/work.astro](../src/pages/about/work.astro)).
 4. If changing Mastodon, also update the `rel="me"` profile URL in [src/components/BaseHead.astro](../src/components/BaseHead.astro).
-5. [Preview locally](preview-locally.md). Check the footer icons and destinations, plus the homepage's Medium link if affected, then [deploy changes](deploy-changes.md).
+5. [Preview locally](preview-locally.md). Check the footer icons and destinations, plus the Medium link at `/about/work/` if affected, then [deploy changes](deploy-changes.md).

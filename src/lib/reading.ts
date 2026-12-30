@@ -4,7 +4,7 @@ import remarkParse from 'remark-parse';
 import remarkMdx from 'remark-mdx';
 import remarkGfm from 'remark-gfm';
 
-export const READING_BASE = '/about/reading/';
+export const READING_BASE = '/reading/';
 export const READING_TITLE = "What I'm reading";
 export const statusNames = { reading: 'Reading', paused: 'Paused', stopped: 'Stopped', finished: 'Finished' };
 export function titleCase(value: string) {

@@ -18,6 +18,8 @@
 .reading-entry-copy { min-width: 0; flex: 1; }
 .reading-entry-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
 .reading-entry-heading > span { flex-shrink: 0; }
+.reading-entry-head > .reading-meta, .reading-entry-copy > .reading-meta { line-height: 1.4; margin-top: .3rem; }
+.reading-entry-copy > .tag-list { margin-top: .3rem; }
 .reading-thumbnail { width: 80px; max-height: 110px; object-fit: contain; object-position: top; height: auto; }
 .reading-progress { --reading-progress-fill: color-mix(in oklab, var(--color-primary) 55%, var(--text-heading)); margin: .8rem 0; }
 .reading-progress-label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .3rem; font-size: .75rem; font-variant-numeric: tabular-nums; }
@@ -51,25 +53,7 @@
 .reading-session { margin-top: 2rem; }
 .reading-history > .reading-session:first-of-type { margin-top: 0; }
 .reading-session > header > h3 { font-size: 1.25rem; margin: 0 0 .6rem; }
-.reading-update { position: relative; padding: 0 0 2.5rem 2.25rem; scroll-margin-top: 1.5rem; }
-.reading-update:last-child { padding-bottom: 0; }
-.reading-update::before, .reading-update::after { content: ''; position: absolute; background: color-mix(in oklab, var(--text-body) 45%, var(--color-base-100)); pointer-events: none; }
-/* "round" fits whole tiles, so every segment ends where the next one begins. */
-.reading-update::before { top: 0; bottom: -1px; left: 0; width: 12px; mask: var(--timeline-line) left top / 12px 160px no-repeat round; }
-.reading-update:first-child::before { top: .625em; }
-.reading-update:last-child::before { bottom: 0; }
-/* Centred on the date's first line (line-height 1.25). */
-.reading-update::after { top: calc(.625em - 4px); left: 5px; width: 20px; height: 8px; mask: var(--timeline-tick) center / 100% 100% no-repeat; transform: rotate(var(--timeline-tick-angle)); }
-@media (forced-colors: active) {
-  .reading-update::before { width: 0; left: 5px; background: none; mask: none; border-left: 2px solid CanvasText; }
-  .reading-update::after { top: calc(.625em - 1px); height: 0; background: none; mask: none; border-top: 2px solid CanvasText; }
-}
-.reading-update > header { margin-bottom: .8rem; }
-.reading-update > header:last-child { margin-bottom: 0; }
-.reading-update > header :is(h3, h4) { font-family: "Permanent Marker", cursive; font-size: 1em; font-weight: 400; line-height: 1.25; margin: 0; }
-.reading-update > header .reading-meta { font-size: 1em; }
-.reading-update > header :is(h3, h4) a { text-decoration: none; }
-.reading-update > header :is(h3, h4) a:is(:hover, :focus-visible) { text-decoration: underline; }
+.timeline-point > header .reading-meta { font-size: 1em; }
 .reading-update-body { margin-top: .75rem; }
 .reading-update-body :is(img, video, iframe) { max-width: 100%; }
 .reading-update-body :is(h2, h3, h4) { margin-top: 1.5em; margin-bottom: .7em; }
@@ -79,14 +63,20 @@
 .reading-journal [hidden] { display: none !important; }
 @media (max-width: 650px) {
   .reading-journal, .reading-work { margin-top: 1.5rem; }
-  .reading-entry-heading { flex-wrap: wrap; gap: .15rem .75rem; }
-  .reading-thumbnail { width: 60px; max-height: 85px; }
-  .reading-entry { gap: .8rem; }
+  .reading-entry-heading { display: block; }
+  .reading-entry-heading > span { display: block; line-height: 1.4; margin-top: .3rem; }
+  .reading-entry { margin-bottom: 2.25rem; }
+  .reading-entry:not(.without-thumbnail) { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: .9rem; align-items: center; }
+  .reading-thumbnail { width: 64px; max-height: 96px; }
+  /* Only the title, status and author sit beside the cover; everything else uses the full width. */
+  .reading-entry:not(.without-thumbnail) .reading-entry-copy { display: contents; }
+  .reading-entry:not(.without-thumbnail) .reading-entry-copy > :not(.reading-entry-head) { grid-column: 1 / -1; }
+  .reading-entry:not(.without-thumbnail) .reading-entry-head + .tag-list { margin-top: .5rem; }
+  .reading-entry:not(.without-thumbnail) .reading-entry-head + .reading-progress { margin-top: .9rem; }
   .reading-kinds { width: 100%; }
   .reading-rss { margin-inline-start: 0; }
   .reading-work-header { flex-direction: column; gap: 1.5rem; }
   .reading-cover { align-self: center; }
-  .reading-update { padding-left: 1.75rem; }
 }
 @media (pointer: coarse) {
   .reading-kinds button, .reading-reset { min-height: 44px; }

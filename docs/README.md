@@ -28,6 +28,7 @@ Short guides for writing and maintaining [davidamoswrites.com](https://davidamos
 - [Deploy changes](deploy-changes.md)
 - [Edit the homepage](edit-the-homepage.md)
 - [Edit the philosophy page](edit-the-philosophy-page.md)
+- [Edit the My work page](edit-the-my-work-page.md)
 - [Change navigation](change-navigation.md)
 - [Change social links](change-social-links.md)
 - [Change site metadata](change-site-metadata.md)

@@ -1,9 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import FormattedDate from './FormattedDate.astro';
 import BrowseControls from './BrowseControls.astro';
-import TagList from './TagList.astro';
+import PostCard from './PostCard.astro';
 import TopicSwitcher from './TopicSwitcher.astro';
 import { getTopics, tagIdentity } from '../lib/tags';
 
@@ -34,19 +32,19 @@ const items = entries.filter(item => !selected || item.data.tags.some(tag => tag
     <option value="title">Title A–Z</option>
   </BrowseControls>
   <ul class="reading-list">
-    {items.map(item => <li data-entry data-title={item.data.title} data-date={+item.data.pubDate}>
-      <a class:list={['post-link', { 'without-image': !item.data.heroImage }]} href={`${basePath}/${item.id}/`}>
-        {item.data.heroImage && <Image src={item.data.heroImage} width={220} height={220} alt="" loading="lazy" />}
-        <div class="post-copy">
-          <h2>{item.data.title}</h2>
-          <p class="post-date"><FormattedDate date={item.data.pubDate} />{item.data.draft && ' · Draft'}</p>
-          {item.data.description && <p class="post-description">{item.data.description}</p>}
-        </div>
-      </a>
-      {item.data.tags.length > 0 && <div class:list={['post-tags', { 'without-image': !item.data.heroImage }]}>
-        <TagList tags={item.data.tags} basePath={basePath} />
-      </div>}
-    </li>)}
+    {items.map(item => <PostCard
+      data-entry=""
+      data-title={item.data.title}
+      data-date={+item.data.pubDate}
+      href={`${basePath}/${item.id}/`}
+      title={item.data.title}
+      date={item.data.pubDate}
+      image={item.data.heroImage}
+      description={item.data.description}
+      draft={item.data.draft}
+      tags={item.data.tags}
+      tagBasePath={basePath}
+    />)}
   </ul>
   {items.length === 0 && <p>Coming soon...</p>}
 </main>
@@ -92,25 +90,8 @@ const items = entries.filter(item => !selected || item.data.tags.some(tag => tag
 <style>
   .collection-index { width: 100%; box-sizing: border-box; max-width: 800px; padding: 0 1.25rem; margin: 2.5rem auto 5rem; }
   h1 { margin: 0 0 1em; text-align: center; }
-  a:focus-visible { outline: 2px solid var(--text-link); outline-offset: 5px; }
-  .post-link:hover h2 { color: var(--text-link-hover); }
   .reading-list { list-style: none; padding: 0; margin: 0; }
-  .reading-list li { position: relative; margin: 0 0 3rem; }
-  .post-link { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.5rem; color: inherit; text-decoration: none; }
-  .post-link::after { content: ''; position: absolute; inset: 0; }
-  .post-link.without-image { grid-template-columns: 1fr; }
-  .post-link img { width: 110px; height: 110px; object-fit: cover; border-radius: 4px; }
-  h2 { font-size: 1.35rem; line-height: 1.35; margin: 0; }
-  .post-date { font-size: .85rem; margin: .35rem 0 0; color: var(--text-muted); }
-  .post-description { font-size: .95rem; margin: .45rem 0 0; }
-  .post-tags { position: relative; z-index: 1; pointer-events: none; margin: .4rem 0 0 calc(110px + 1.5rem); }
-  .post-tags.without-image { margin-left: 0; }
-  .post-tags :global(a) { pointer-events: auto; }
   @media (max-width: 650px) {
     .collection-index { margin-top: 1.5rem; }
-    .post-link { grid-template-columns: 75px minmax(0, 1fr); gap: 1rem; }
-    .post-link img { width: 75px; height: 85px; }
-    .post-tags { margin-left: calc(75px + 1rem); }
-    h2 { font-size: 1.15rem; }
   }
 </style>

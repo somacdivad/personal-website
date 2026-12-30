@@ -9,19 +9,18 @@ const { work, session, current = false, initiallyHidden = false } = Astro.props;
 const { title, authors, kind, thumbnail, tags } = work.entry.data;
 const { updated: latestActivity, finished: latestFinished } = readingTopicDates(work.sessions);
 ---
-<li class="reading-entry" data-reading-entry data-kind={kind === 'book' ? 'book' : 'shorter'} data-title={title} data-updated={latestActivity} data-finished={latestFinished} hidden={initiallyHidden} id={`history-${work.entry.id}-${session.data.id}`}>
+<li class:list={['reading-entry', { 'without-thumbnail': !thumbnail }]} data-reading-entry data-kind={kind === 'book' ? 'book' : 'shorter'} data-title={title} data-updated={latestActivity} data-finished={latestFinished} hidden={initiallyHidden} id={`history-${work.entry.id}-${session.data.id}`}>
   {thumbnail && <Image src={thumbnail} width={100} alt="" loading="lazy" class="reading-thumbnail" />}
   <div class="reading-entry-copy">
-    <div class="reading-entry-heading"><h3><a href={session.href}>{title}</a></h3><span class="reading-meta">{statusNames[session.status]}</span></div>
-    <p class="reading-meta">{titleCase(kind)}{authors.length > 0 && ` by ${authors.join(', ')}`}</p>
+    <div class="reading-entry-head">
+      <div class="reading-entry-heading"><h3><a href={session.href}>{title}</a></h3><span class="reading-meta">{statusNames[session.status]}</span></div>
+      <p class="reading-meta">{titleCase(kind)}{authors.length > 0 && ` by ${authors.join(', ')}`}</p>
+      <p class="reading-meta">
+        {session.data.started && <>Started{' '}<time datetime={session.data.started}>{readingDate(session.data.started)}</time></>}
+        {session.archiveDate && <>{session.data.started && ' · '}{statusNames[session.status]}{' '}<time datetime={session.archiveDate}>{readingDate(session.archiveDate)}</time></>}
+      </p>
+    </div>
     <TagList tags={tags} basePath={READING_BASE} />
-    <p class="reading-meta">
-      {session.data.started && <>Started{' '}<time datetime={session.data.started}>{readingDate(session.data.started)}</time></>}
-      {session.archiveDate && <>{session.data.started && ' · '}{statusNames[session.status]}{' '}<time datetime={session.archiveDate}>{readingDate(session.archiveDate)}</time></>}
-    </p>
-    {current && <>
-      <ReadingProgress progress={session.progress} title={title} />
-      
-    </>}
+    {current && <ReadingProgress progress={session.progress} title={title} />}
   </div>
 </li>

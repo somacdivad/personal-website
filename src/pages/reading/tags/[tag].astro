@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import ReadingEntry from '../../../../components/ReadingEntry.astro';
-import BrowseControls from '../../../../components/BrowseControls.astro';
-import TopicSwitcher from '../../../../components/TopicSwitcher.astro';
-import { getReadingWorks, READING_BASE } from '../../../../lib/reading';
-import { getTopics, tagSlug } from '../../../../lib/tags';
-import { compareReadingTopics, readingTopicDates, readingTopicVisible } from '../../../../lib/reading-topic-sort';
-import '../../../../styles/reading.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReadingEntry from '../../../components/ReadingEntry.astro';
+import BrowseControls from '../../../components/BrowseControls.astro';
+import TopicSwitcher from '../../../components/TopicSwitcher.astro';
+import { getReadingWorks, READING_BASE } from '../../../lib/reading';
+import { getTopics, tagSlug } from '../../../lib/tags';
+import { compareReadingTopics, readingTopicDates, readingTopicVisible } from '../../../lib/reading-topic-sort';
+import '../../../styles/reading.css';
 
 export async function getStaticPaths() {
   const works = await getReadingWorks();
@@ -44,7 +44,7 @@ const visibleCount = matches.filter(match => readingTopicVisible(match, 'updated
 </BaseLayout>
 
 <script>
-  import { compareReadingTopics, readingTopicVisible, type ReadingTopicSort, type ReadingTopicSortData } from '../../../../lib/reading-topic-sort';
+  import { compareReadingTopics, readingTopicVisible, type ReadingTopicSort, type ReadingTopicSortData } from '../../../lib/reading-topic-sort';
 
   document.querySelectorAll<HTMLElement>('[data-reading-topics]').forEach(root => {
     const list = root.querySelector<HTMLUListElement>('.reading-list');

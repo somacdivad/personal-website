@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import ReadingEntry from '../../../components/ReadingEntry.astro';
-import RssLink from '../../../components/RssLink.astro';
-import { READING_BASE, READING_TITLE, getReadingWorks, getReadingLists } from '../../../lib/reading';
-import '../../../styles/reading.css';
-import { underlineStyle } from '../../../lib/hand-drawn-underline';
-import '../../../styles/hand-drawn-underline.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingEntry from '../../components/ReadingEntry.astro';
+import RssLink from '../../components/RssLink.astro';
+import { READING_BASE, READING_TITLE, getReadingWorks, getReadingLists } from '../../lib/reading';
+import '../../styles/reading.css';
+import { underlineStyle } from '../../lib/hand-drawn-underline';
+import '../../styles/hand-drawn-underline.css';
 
 const works = await getReadingWorks();
 const { current, history } = getReadingLists(works);

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SOCIAL_LINKS } from '../../consts';
+import { timelineStyle } from '../../lib/hand-drawn-timeline';
+import '../../styles/timeline.css';
+
+const cvHref = '/files/david-amos-cv.pdf';
+---
+
+<BaseLayout
+	title="What I do for a living"
+	description="View my work as a technical writer and educator, now and before, and download my curriculum vitae."
+	showKoFi={false}
+>
+	<main>
+		<h1 class="text-center">What I do for a living</h1>
+		<p class="cv-download"><a class="btn" href={cvHref} download>Download my CV (PDF)</a></p>
+
+		<h2>Now</h2>
+		<p>
+			I am a professional technical writer with over a decade of experience in the tech industry.
+			Since 2021, I have led the Docs and Education Team at <a href="https://relational.ai" target="_blank" rel="noopener noreferrer">RelationalAI</a>.
+		</p>
+		<p>
+			At work, I write about programming and artificial intelligence, with a focus on Python and SQL.
+			My personal writing covers a range of topics including technology, parenting, music, and philosophy.
+		</p>
+		<p>
+			I publish my personal writing on my <a href="/blog">blog</a> and on <a href={SOCIAL_LINKS.find(link => link.name === 'Medium')?.href || '#'} target="_blank" rel="noopener noreferrer">Medium</a>.
+		</p>
+		<p>
+			I also offer independent consulting in technical documentation, developer onboarding, and technical education. You can learn more on my <a href="/hire-me/">consulting page</a>.
+		</p>
+
+		<h2>Before</h2>
+		<p>Before my current role, I held various positions focused on education, technical writing, and documentation:</p>
+		<div class="hand-drawn-timeline">
+			<section class="timeline-point" style={timelineStyle('work:2021')}>
+				<header><h3>2021</h3></header>
+				<p>Co-hosted the <em><a href="https://www.youtube.com/@TalkJulia" target="_blank" rel="noopener noreferrer">Talk Julia Podcast</a></em>.</p>
+			</section>
+			<section class="timeline-point" style={timelineStyle('work:2018-2021')}>
+				<header><h3>2018 – 2021</h3></header>
+				<p>Built and managed the technical review team at <a href="https://realpython.com" target="_blank" rel="noopener noreferrer">Real Python</a> where I also:</p>
+				<ul>
+					<li>Authored several technical articles. See <a href="https://realpython.com/team/damos/" target="_blank" rel="noopener noreferrer">my profile page</a> for a full list.</li>
+					<li>Wrote and managed the <em><a href="https://www.pycoders.com/" target="_blank" rel="noopener noreferrer">PyCoder's Weekly Newsletter</a></em>.</li>
+					<li>Co-hosted the <em><a href="https://realpython.com/podcasts/rpp/" target="_blank" rel="noopener noreferrer">Real Python Podcast</a></em>.</li>
+					<li>Co-wrote the book <a href="https://realpython.com/products/python-basics-book/"><em>Python Basics: A Practical Introduction to Python 3</em></a>, which became an Amazon best seller.</li>
+					<li>Hosted the weekly <em><a href="https://realpython.com/office-hours/" target="_blank" rel="noopener noreferrer">Real Python Office Hours</a></em> where I answered questions and mentored subscribers.</li>
+				</ul>
+			</section>
+			<section class="timeline-point" style={timelineStyle('work:2016-2018')}>
+				<header><h3>2016 – 2018</h3></header>
+				<p>Built reporting systems and dashboards for data analysis at the <a href="https://www.thebelltoweron34th.com/" target="_blank" rel="noopener noreferrer">The Bell Tower on 34th</a>.</p>
+			</section>
+			<section class="timeline-point" style={timelineStyle('work:2015-2016')}>
+				<header><h3>2015 – 2016</h3></header>
+				<p>Designed audio/audio visual systems and programmed control software and user interfaces for Houston Sound Service, now <a href="https://www.brightengale.com/" target="_blank" rel="noopener noreferrer">Brightengale</a>.</p>
+			</section>
+			<section class="timeline-point" style={timelineStyle('work:2013-2015')}>
+				<header><h3>2013 – 2015</h3></header>
+				<p>Pursued a PhD in Mathematics at Texas A&M University. I did not finish, opting to leave academia to pursue a career in the tech industry.</p>
+			</section>
+			<section class="timeline-point" style={timelineStyle('work:2009-2013')}>
+				<header><h3>2009 – 2013</h3></header>
+				<p>Completed undergraduate studies in Applied Mathematics, with a minor in Computer Science, at the University of Houston - Downtown.</p>
+			</section>
+			<section class="timeline-point" style={timelineStyle('work:2005-2006')}>
+				<header><h3>2005 – 2006</h3></header>
+				<p>Played piano, electric piano, organ, and synthesizers for <a href="https://music.youtube.com/playlist?list=OLAK5uy_kdwLD1iihLZKd38cIIBJFtYxYIsB8rXs0" target="_blank" rel="noopener noreferrer">The Small Hours</a>.</p>
+			</section>
+		</div>
+
+		<p class="cv-download"><a class="btn" href={cvHref} download>Download my CV (PDF)</a></p>
+	</main>
+</BaseLayout>
+
+<style>
+	.cv-download { text-align: center; margin: 1.5rem 0 2rem; }
+	.cv-download:last-child { margin: 3rem 0 0; }
+	.timeline-point > :last-child { margin-bottom: 0; }
+</style>

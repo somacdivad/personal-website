@@ -3,8 +3,10 @@
   "redirects": [
     { "source": "/philosophy", "destination": "/about/philosophy/", "permanent": true },
     { "source": "/philosophy/", "destination": "/about/philosophy/", "permanent": true },
-    { "source": "/reading", "destination": "/about/reading/", "permanent": true },
-    { "source": "/reading/", "destination": "/about/reading/", "permanent": true },
-    { "source": "/reading/:path*", "destination": "/about/reading/:path*", "permanent": true }
+    { "source": "/about/reading", "destination": "/reading/", "permanent": true },
+    { "source": "/about/reading/", "destination": "/reading/", "permanent": true },
+    { "source": "/about/reading/:path*", "destination": "/reading/:path*", "permanent": true },
+    { "source": "/consulting", "destination": "/hire-me/", "permanent": true },
+    { "source": "/consulting/", "destination": "/hire-me/", "permanent": true }
   ]
 }

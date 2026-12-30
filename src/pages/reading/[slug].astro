@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import ReadingProgress from '../../../components/ReadingProgress.astro';
-import TagList from '../../../components/TagList.astro';
-import { READING_BASE, getReadingWorks, readingDate, statusNames, titleCase, type ReadingWork } from '../../../lib/reading';
-import { timelineStyle } from '../../../lib/hand-drawn-timeline';
-import '../../../styles/reading.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import TagList from '../../components/TagList.astro';
+import { READING_BASE, getReadingWorks, readingDate, statusNames, titleCase, type ReadingWork } from '../../lib/reading';
+import { timelineStyle } from '../../lib/hand-drawn-timeline';
+import '../../styles/timeline.css';
+import '../../styles/reading.css';
 
 export async function getStaticPaths() {
   return (await getReadingWorks()).map(work => ({ params: { slug: work.entry.id }, props: { work } }));
@@ -50,8 +51,8 @@ const rendered = new Map(await Promise.all(
         <ReadingProgress progress={session.progress} title={title} />
       </header>
       <hr />
-      {session.updates.length === 0 && !session.data.started ? <p class="reading-meta">No updates yet.</p> : <div class="reading-timeline">
-      {session.data.started && <section class="reading-update" style={timelineStyle(`${work.entry.id}:${session.anchor}`)}>
+      {session.updates.length === 0 && !session.data.started ? <p class="reading-meta">No updates yet.</p> : <div class="hand-drawn-timeline">
+      {session.data.started && <section class="timeline-point" style={timelineStyle(`${work.entry.id}:${session.anchor}`)}>
         <header>
           <UpdateHeading><a href={`#${session.anchor}`}><time datetime={session.data.started}>{readingDate(session.data.started)}</time></a></UpdateHeading>
           <p class="reading-meta">Started reading</p>
@@ -64,7 +65,7 @@ const rendered = new Map(await Promise.all(
           ? pages === 0 ? 'Not yet started' : `Read through page ${pages}`
           : percent !== undefined ? `Reached ${percent}%` : undefined;
         const metadata = [progress, location, status && statusNames[status]].filter(Boolean).join(' · ');
-        return <section class="reading-update" id={update.anchor} style={timelineStyle(`${work.entry.id}:${update.anchor}`)}>
+        return <section class="timeline-point" id={update.anchor} style={timelineStyle(`${work.entry.id}:${update.anchor}`)}>
           <header>
             <UpdateHeading><a href={`#${update.anchor}`}><time datetime={update.entry.data.date}>{readingDate(update.entry.data.date)}</time></a></UpdateHeading>
             {metadata && <p class="reading-meta">{metadata}</p>}

@@ -1,17 +1,20 @@
 ---
 import { Icon } from 'astro-icon/components';
 import HeaderLinks from './HeaderLinks.astro';
-import { READING_BASE, READING_TITLE } from '../lib/reading';
+import { READING_BASE } from '../lib/reading';
 
 const items = [
   { label: 'Home', href: '/' },
   { label: 'About me', children: [
     { label: 'My philosophy', href: '/about/philosophy/' },
-    { label: READING_TITLE, href: READING_BASE },
+    { label: 'My work', href: '/about/work/' },
   ] },
-  { label: 'Consulting', href: '/consulting/' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Stories', href: '/stories' },
+  { label: 'Reading', href: READING_BASE },
+  { label: 'Writing', children: [
+    { label: 'Blog', href: '/blog' },
+    { label: 'Stories', href: '/stories' },
+  ] },
+  { label: 'Hire me', href: '/hire-me/' },
 ];
 ---
 
