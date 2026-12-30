@@ -29,7 +29,6 @@ const rendered = new Map(await Promise.all(
 ---
 <BaseLayout title={title} description={description ?? `Reading notes on ${title}${authors.length ? ` by ${authors.join(', ')}` : ''}.`} image={thumbnail}>
   <main class="reading-work">
-    <a class="reading-small-link" href={READING_BASE}>Back to reading</a>
     <header class="reading-work-header">
       {thumbnail && <Image src={thumbnail} width={480} alt="" class="reading-cover" />}
       <div class="reading-work-copy">
