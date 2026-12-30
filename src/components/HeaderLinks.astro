@@ -1,5 +1,5 @@
 ---
-interface Link { label: string; href: string }
+interface Link { label: string; href: string; newTab?: boolean }
 interface Props {
   items: ({ label: string; href: string; children?: never } | { label: string; children: Link[]; href?: never })[];
   mobile?: boolean;
@@ -17,7 +17,14 @@ function current(href: string) {
     {item.children ? <details class="nav-submenu" data-nav-disclosure>
       <summary class:list={{ 'current-section': item.children.some(link => current(link.href)) }}>{item.label}</summary>
       <ul class="nav-submenu-links">
-        {item.children.map(link => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
+        {item.children.map(link => <li>
+          <a
+            href={link.href}
+            target={link.newTab ? '_blank' : undefined}
+            rel={link.newTab ? 'noopener noreferrer' : undefined}
+            aria-current={current(link.href)}
+          >{link.label}</a>
+        </li>)}
       </ul>
     </details> : <a href={item.href} aria-current={current(item.href)}>{item.label}</a>}
   </li>)}
