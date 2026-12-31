@@ -3,7 +3,7 @@ title: Why I Write
 authors:
   - George Orwell
 kind: book
-sourceUrl: https://openlibrary.org/books/OL3424523M/Why_I_Write
+sourceUrl: https://www.penguinrandomhouse.com/books/297620/why-i-write-by-george-orwell/
 description: The Penguin Great Ideas edition.
 # Cover image source: https://covers.openlibrary.org/b/id/11442618-L.jpg
 thumbnail: ./cover.jpg
