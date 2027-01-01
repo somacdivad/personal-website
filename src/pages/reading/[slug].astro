@@ -45,7 +45,7 @@ const rendered = new Map(await Promise.all(
       <header>
         {multipleReads && <h3>{readLabel(work.sessions.length - index)}</h3>}
         <p class="reading-meta">
-          {statusNames[session.status]}
+          Current status: {statusNames[session.status]}
           {session.archiveDate && <>{' '}<time datetime={session.archiveDate}>{readingDate(session.archiveDate)}</time></>}
         </p>
         <ReadingProgress progress={session.progress} title={title} />
