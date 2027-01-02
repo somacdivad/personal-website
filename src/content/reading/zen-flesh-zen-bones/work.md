@@ -1,5 +1,5 @@
 ---
-title: 'Zen Flesh, Zen Bones'
+title: 'Zen Flesh Zen Bones'
 authors:
   - Paul Reps
   - Nyogen Senzaki
