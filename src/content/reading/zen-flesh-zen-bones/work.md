@@ -12,4 +12,5 @@ tags:
 sessions:
   - id: first-read
     started: '2027-01-01'
+    totalPages: 255
 ---
